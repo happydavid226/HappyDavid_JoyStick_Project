@@ -3,8 +3,10 @@
 #define y_pin A1
 #define hardcoded_vcc A2
 #define hardcoded_gnd A3
+
 Servo myServo;
-void setup() {
+
+void setup(){
   Serial.begin(9600);
   pinMode(hardcoded_vcc, OUTPUT);
   pinMode(hardcoded_gnd, OUTPUT);
@@ -12,15 +14,16 @@ void setup() {
   digitalWrite(hardcoded_gnd, LOW);
   myServo.attach(6);
 }
-void loop() {
+
+void loop(){
   int x_val = analogRead(x_pin);
   int y_val = analogRead(y_pin);
-  int angle = map(x_val,0,1023,0,180);
+  int angle = map(x_val, 0, 1023, 0, 180);
   myServo.write(angle);
   Serial.print("(");
   Serial.print(x_val);
   Serial.print(",");
-  Serial.print(x_val);
+  Serial.print(y_val);
   Serial.println(")");
   delay(250);
 }
